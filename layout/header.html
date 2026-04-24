@@ -1,0 +1,117 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+    <div class="container">
+        <a class="navbar-brand brand-lockup" href="index.html">
+            <span class="brand-top">Sekolah Vokasi</span>
+            <span class="brand-name">SMKN 2 <span>Bekasi</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link px-3" href="index.html">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="about.html">Tentang</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="services.html">Jurusan</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="data.html">Program Studi</a></li>
+                <li class="nav-item"><a class="nav-link px-3" href="contact.html">Kontak</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<style>
+    /* ===== DARK MODE PREMIUM - HEADER ===== */
+    :root {
+        --deep-navy: #0b1120;
+        --glass-border: rgba(255, 255, 255, 0.06);
+        --accent-cyan: #38bdf8;
+        --accent-purple: #818cf8;
+    }
+
+    #mainNav {
+        background: rgba(8, 14, 26, 0.7) !important;
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%);
+        border-bottom: 1px solid var(--glass-border);
+        padding: 0.9rem 0;
+        transition: all 0.3s ease;
+    }
+
+    .brand-lockup {
+        line-height: 1.1;
+        position: relative;
+        display: inline-block;
+    }
+
+    /* Efek "angka kuadrat" - kecil & naik ke atas */
+    .brand-top {
+        font-size: 0.55rem;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        font-weight: 700;
+        display: inline-block;
+        vertical-align: super;
+        transform: translateY(-6px);
+        background: rgba(56, 189, 248, 0.1);
+        padding: 0.2rem 0.6rem;
+        border-radius: 30px;
+        border: 1px solid rgba(56, 189, 248, 0.2);
+        backdrop-filter: blur(4px);
+        margin-right: 4px;
+        line-height: 1;
+    }
+
+    .brand-name {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: white;
+        display: inline-block;
+    }
+
+    .brand-name span {
+        background: linear-gradient(135deg, #38bdf8, #818cf8);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .navbar-dark .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 600;
+        padding: 0.6rem 1.2rem !important;
+        border-radius: 40px;
+        margin: 0 0.15rem;
+        transition: all 0.2s;
+        font-size: 0.95rem;
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover {
+        color: white;
+        background: rgba(56, 189, 248, 0.08);
+        backdrop-filter: blur(4px);
+    }
+
+    .navbar-dark .navbar-nav .nav-link.active {
+        color: white;
+        background: rgba(56, 189, 248, 0.15);
+        border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.15rem rgba(56, 189, 248, 0.3);
+    }
+
+    /* Responsive: untuk mobile */
+    @media (max-width: 576px) {
+        .brand-top {
+            font-size: 0.45rem;
+            padding: 0.15rem 0.5rem;
+            transform: translateY(-4px);
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
+        }
+    }
+</style>

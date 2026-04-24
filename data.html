@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program Studi | SMKN 2 Kota Bekasi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/site-theme.css" rel="stylesheet" />
+  <style>
+    /* ===== DARK MODE PREMIUM - PROGRAM STUDI (TABEL) ===== */
+    :root {
+      --deep-navy: #0b1120;
+      --glass-bg: rgba(15, 23, 42, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.06);
+      --accent-cyan: #38bdf8;
+      --accent-purple: #818cf8;
+      --shadow-table: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: var(--deep-navy);
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%,
+          rgba(56, 189, 248, 0.12),
+          transparent 40%),
+        radial-gradient(circle at 70% 80%,
+          rgba(129, 140, 248, 0.1),
+          transparent 40%),
+        url("image/sekolah.jpg") center/cover;
+      filter: blur(12px) brightness(0.25) saturate(1.4);
+      z-index: -3;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 16, 30, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: -2;
+    }
+
+    #mainNav {
+      background: rgba(8, 14, 26, 0.6) !important;
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .navbar-dark .navbar-nav .nav-link {
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 600;
+      border-radius: 40px;
+      transition: all 0.2s;
+    }
+
+    .navbar-dark .navbar-nav .nav-link:hover,
+    .navbar-dark .navbar-nav .nav-link.active {
+      background: rgba(56, 189, 248, 0.1);
+      color: white;
+    }
+
+    .page-header {
+      padding-top: 8rem;
+      padding-bottom: 3rem;
+    }
+
+    .text-gradient {
+      background: linear-gradient(145deg, #38bdf8, #818cf8, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Tabel Glass Premium */
+    .table-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-table);
+      padding: 0.5rem;
+    }
+
+    .table {
+      color: #e2e8f0;
+      margin: 0;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .table thead th {
+      background: rgba(8, 14, 26, 0.6);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+      padding: 1.2rem 1.5rem;
+      white-space: nowrap;
+    }
+
+    .table tbody td {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      vertical-align: middle;
+      color: #cbd5e1;
+    }
+
+    .table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table tbody tr {
+      transition: all 0.2s ease;
+    }
+
+    .table tbody tr:hover {
+      background: rgba(56, 189, 248, 0.05);
+    }
+
+    .table tbody tr:hover td:first-child {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    /* Badge Durasi */
+    .badge-duration {
+      background: rgba(56, 189, 248, 0.1);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: inline-block;
+    }
+
+    /* Tombol Detail */
+    .btn-outline-glass {
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.02);
+      color: #e2e8f0;
+      border-radius: 40px;
+      padding: 0.4rem 1.5rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .btn-outline-glass:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: #38bdf8;
+      color: white;
+    }
+
+    .site-footer {
+      background: rgba(5, 12, 24, 0.5);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--glass-border);
+      margin-top: auto;
+    }
+
+    .fade-up {
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header-placeholder"></div>
+
+  <main class="container page-header fade-up">
+    <h2 class="fw-bold mb-4">
+      Daftar <span class="text-gradient">Program Studi</span>
+    </h2>
+
+    <div class="table-glass">
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Program Keahlian</th>
+              <th>Bidang</th>
+              <th>Durasi</th>
+              <th class="text-end">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td><strong>Teknik dan Bisnis Sepeda Motor</strong></td>
+              <td>Teknik Mesin</td>
+              <td><span class="badge-duration">3 Tahun</span></td>
+              <td class="text-end">
+                <a href="#" class="btn btn-outline-glass">
+                  Detail <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><strong>Teknik Komputer dan Jaringan</strong></td>
+              <td>Teknologi Informasi</td>
+              <td><span class="badge-duration">3 Tahun</span></td>
+              <td class="text-end">
+                <a href="#" class="btn btn-outline-glass">
+                  Detail <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td><strong>Rekayasa Perangkat Lunak</strong></td>
+              <td>Teknologi Informasi</td>
+              <td><span class="badge-duration">3 Tahun</span></td>
+              <td class="text-end">
+                <a href="#" class="btn btn-outline-glass">
+                  Detail <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td><strong>Teknik Elektronika Industri</strong></td>
+              <td>Ketenagalistrikan</td>
+              <td><span class="badge-duration">3 Tahun</span></td>
+              <td class="text-end">
+                <a href="#" class="btn btn-outline-glass">
+                  Detail <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td><strong>Teknik Energi Terbarukan</strong></td>
+              <td>Energi</td>
+              <td><span class="badge-duration">3 Tahun</span></td>
+              <td class="text-end">
+                <a href="#" class="btn btn-outline-glass">
+                  Detail <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td><strong>Akuntansi Keuangan Lembaga</strong></td>
+              <td>Bisnis Manajemen</td>
+              <td><span class="badge-duration">3 Tahun</span></td>
+              <td class="text-end">
+                <a href="#" class="btn btn-outline-glass">
+                  Detail <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    function loadComponent(id, file) {
+      fetch(file)
+        .then((r) => r.text())
+        .then((d) => {
+          document.getElementById(id).innerHTML = d;
+
+          // Highlight active nav link
+          const currentPage = window.location.pathname.split("/").pop() || "program.html";
+          const navLinks = document.querySelectorAll(".navbar-nav .nav-link");
+          navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            if (href === currentPage) {
+              link.classList.add("active");
+            }
+          });
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadComponent("header-placeholder", "layout/header.html");
+      loadComponent("footer-placeholder", "layout/footer.html");
+    });
+  </script>
+</body>
+
+</html>
